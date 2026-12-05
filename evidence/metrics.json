@@ -1,0 +1,293 @@
+{
+  "environment": {
+    "python": "3.14.7",
+    "platform": "Windows-11-10.0.26100-SP0",
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2",
+    "scikit_learn": "1.9.1",
+    "pillow": "12.3.0"
+  },
+  "data": {
+    "n": 150,
+    "n_train": 105,
+    "n_val": 45,
+    "classes": [
+      "setosa",
+      "versicolor",
+      "virginica"
+    ],
+    "feature_columns_used": [
+      "petal length x3 (cm)",
+      "petal width x4 (cm)"
+    ],
+    "grid": {
+      "shape": [
+        120,
+        160
+      ],
+      "n": 19200,
+      "x3": [
+        0.6,
+        7.3
+      ],
+      "x4": [
+        -0.1,
+        2.8
+      ]
+    }
+  },
+  "task1": {
+    "logistic": {
+      "val_accuracy": 0.9111,
+      "val_correct": 41,
+      "val_n": 45,
+      "train_accuracy": 0.981,
+      "confusion_matrix_val": [
+        [
+          15,
+          0,
+          0
+        ],
+        [
+          0,
+          14,
+          1
+        ],
+        [
+          0,
+          3,
+          12
+        ]
+      ],
+      "per_class_recall_val": [
+        1.0,
+        0.933,
+        0.8
+      ],
+      "probe_A_5.0_1.2": {
+        "p": [
+          0.0131,
+          0.8471,
+          0.1398
+        ],
+        "label": "versicolor"
+      },
+      "val_errors": [
+        {
+          "flower_row": 133,
+          "true": "virginica",
+          "predicted": "versicolor",
+          "p_true": 0.3754,
+          "p_predicted": 0.6201,
+          "measurements_cm": [
+            6.3,
+            2.8,
+            5.1,
+            1.5
+          ]
+        },
+        {
+          "flower_row": 134,
+          "true": "virginica",
+          "predicted": "versicolor",
+          "p_true": 0.4016,
+          "p_predicted": 0.5959,
+          "measurements_cm": [
+            6.1,
+            2.6,
+            5.6,
+            1.4
+          ]
+        },
+        {
+          "flower_row": 77,
+          "true": "versicolor",
+          "predicted": "virginica",
+          "p_true": 0.4502,
+          "p_predicted": 0.5474,
+          "measurements_cm": [
+            6.7,
+            3.0,
+            5.0,
+            1.7
+          ]
+        },
+        {
+          "flower_row": 106,
+          "true": "virginica",
+          "predicted": "versicolor",
+          "p_true": 0.4201,
+          "p_predicted": 0.5734,
+          "measurements_cm": [
+            4.9,
+            2.5,
+            4.5,
+            1.7
+          ]
+        }
+      ],
+      "setosa_predicted_where_petal_length_exceeds": {
+        "threshold_cm": 4.8,
+        "grid_fraction": 0.0
+      }
+    },
+    "forest": {
+      "val_accuracy": 0.9556,
+      "val_correct": 43,
+      "val_n": 45,
+      "train_accuracy": 0.9905,
+      "confusion_matrix_val": [
+        [
+          15,
+          0,
+          0
+        ],
+        [
+          0,
+          14,
+          1
+        ],
+        [
+          0,
+          1,
+          14
+        ]
+      ],
+      "per_class_recall_val": [
+        1.0,
+        0.933,
+        0.933
+      ],
+      "probe_A_5.0_1.2": {
+        "p": [
+          0.0,
+          0.38,
+          0.62
+        ],
+        "label": "virginica"
+      },
+      "val_errors": [
+        {
+          "flower_row": 77,
+          "true": "versicolor",
+          "predicted": "virginica",
+          "p_true": 0.44,
+          "p_predicted": 0.56,
+          "measurements_cm": [
+            6.7,
+            3.0,
+            5.0,
+            1.7
+          ]
+        },
+        {
+          "flower_row": 106,
+          "true": "virginica",
+          "predicted": "versicolor",
+          "p_true": 0.1793,
+          "p_predicted": 0.8207,
+          "measurements_cm": [
+            4.9,
+            2.5,
+            4.5,
+            1.7
+          ]
+        }
+      ],
+      "setosa_predicted_where_petal_length_exceeds": {
+        "threshold_cm": 4.8,
+        "grid_fraction": 0.0963
+      }
+    },
+    "agreement": {
+      "grid_disagreement_fraction": 0.4059,
+      "grid_disagreement_inside_data_box": 0.3846,
+      "grid_disagreement_points": 7793,
+      "shared_val_errors": [
+        77,
+        106
+      ],
+      "setosa_region_area_fraction": {
+        "logistic": 0.2101,
+        "forest": 0.3779
+      }
+    }
+  },
+  "task2": {
+    "coef": {
+      "w2_sepal": -0.606888,
+      "w3_petal_length": 2.794962,
+      "w4_petal_width": 2.437415
+    },
+    "intercept": -15.980358,
+    "accuracy_on_100_flowers": 0.97,
+    "x4_boundary_at_x2_3_x3_5": 1.56978,
+    "q_at_x4_1.20": 0.2888,
+    "q_at_x4_1.90": 0.691,
+    "observed_ranges": {
+      "x2": [
+        2.0,
+        3.8
+      ],
+      "x3": [
+        3.0,
+        6.9
+      ],
+      "x4": [
+        1.0,
+        2.5
+      ]
+    }
+  },
+  "task3": {
+    "n_probes": 1815,
+    "grid_counts": [
+      11,
+      15,
+      11
+    ],
+    "q_column_index": 1,
+    "classes": [
+      1,
+      2
+    ],
+    "q_min": 0.0004,
+    "q_max": 0.9998,
+    "fraction_q_below_0.1": 0.29,
+    "fraction_q_above_0.9": 0.348,
+    "fraction_q_between_0.4_0.6": 0.067
+  },
+  "task4": {
+    "n_states": 301,
+    "n_epochs": 301,
+    "n_frames": 61,
+    "fps": 8,
+    "log_final": {
+      "train": 0.9714,
+      "val": 0.9111
+    },
+    "log_best_val": {
+      "epoch": 125,
+      "val": 0.9556,
+      "correct": 43
+    },
+    "val_floor_after_epoch_100": 0.9111,
+    "recomputed_from_states": {
+      "0": {
+        "train": 0.2667,
+        "val": 0.2667
+      },
+      "15": {
+        "train": 0.7048,
+        "val": 0.6889
+      },
+      "300": {
+        "train": 0.9714,
+        "val": 0.9111
+      }
+    },
+    "n_trainable_parameters": 9
+  },
+  "runtime_seconds": 0.15,
+  "runtime_note": "wall time of this script; figure timings are in README.md"
+}
