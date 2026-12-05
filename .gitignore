@@ -1,0 +1,29 @@
+# 虚拟环境
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# 编辑器
+.idea/
+.vscode/
+*.swp
+
+# 临时稿
+_scratch/
+
+# LaTeX 编译中间文件
+report/*.aux
+report/*.log
+report/*.out
+report/*.toc
+report/*.synctex.gz
+report/*.fls
+report/*.fdb_latexmk
+
+# 系统
+Thumbs.db
+.DS_Store
